@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>FANUC 0i-MD CNC Simülatörü</title>
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>S.H.N LABS CNC Simülatörü</title>
 <style>
 :root{--bg:#dfe2e6;--pn:#c6cbd1;--tx:#12161a;--bd:#7d858f;--bt:#eef0f2}
 @media(prefers-color-scheme:dark){:root{--bg:#23272c;--pn:#363b41;--tx:#e6e9ec;--bd:#59616b;--bt:#4a5058}}
@@ -27,7 +27,7 @@ dialog input[type=number]{width:62px}dialog td,dialog th{padding:1px 3px;font-si
 <select onchange="view(this.value);this.selectedIndex=0"><option>Görünüm</option><option value="F">Ön</option><option value="T">Üst</option><option value="R">Sağ</option><option value="I">İzometrik</option></select><button onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">Tam Ekran</button>
 <button onclick="wpset()">İş Parçası</button><button onclick="tmag()">Takım Magazini</button><button onclick="edge()">Kenar Bulucu</button><button onclick="meas()">Ölçüm</button><button onclick="buildStock()">Kütüğü Yenile</button><button id="pth" onclick="showPath=!showPath;if(pathL)pathL.visible=!!showPath;this.textContent='Kesim İzi: '+(showPath?'Açık':'Kapalı')">Kesim İzi: Açık</button><button id="drb" onclick="toggleDoor()">Kapı: Kapalı</button><button id="cbb" onclick="toggleCab()">Kabin: Açık</button><button onclick="camOpen()">CAM (Resimden G-kod)</button><button onclick="photoOpen()">Lazer Foto Gravür</button><button onclick="hdOpen()">Parça (HD)</button><button onclick="galOpen()">Galeri</button><button id="snd" onclick="sOn=!sOn;au();this.textContent='Ses: '+(sOn?'Açık':'Kapalı')">Ses: Açık</button></div>
 <div id="main"><div id="left"><canvas id="cv"></canvas><div id="hud"></div></div>
-<div id="right"><div class="row"><div id="lcdw"><div id="brand">FANUC Series 0i-MD</div><div id="lcd"><div id="hd"><span id="ttl"></span><span id="onr"></span></div><div id="body"></div><textarea id="ed" spellcheck="false"></textarea><textarea id="mdit" spellcheck="false">T02 M06;</textarea><div id="lst"></div><div id="kbl"></div><div id="stl"></div></div><div id="sk"></div></div>
+<div id="right"><div class="row"><div id="lcdw"><div id="brand">S.H.N LABS</div><div id="lcd"><div id="hd"><span id="ttl"></span><span id="onr"></span></div><div id="body"></div><textarea id="ed" spellcheck="false"></textarea><textarea id="mdit" spellcheck="false">T02 M06;</textarea><div id="lst"></div><div id="kbl"></div><div id="stl"></div></div><div id="sk"></div></div>
 <div id="keys"><div class="g6" id="ck"></div><div class="g6" id="fk"></div></div></div>
 <div id="op">
 <div class="grp"><b>POWER</b><button data-k="pon" style="background:#2a9d4a;color:#fff">ON</button><button data-k="poff" style="background:#a33;color:#fff">OFF</button></div>
@@ -808,7 +808,7 @@ function renderTo(W,H,ss){
  sc.background=new THREE.Color(bgc[0][0],bgc[0][1],bgc[0][2]);tgr.position.x=0;tgr.position.z=0;if(pathL)pathL.visible=!!st.path;
  try{r.render(sc,cm)}finally{sc.background=ob;tgr.position.x=px;tgr.position.z=pz;if(pathL)pathL.visible=pv;hdG.visible=false;vs.forEach(function(k){k[0].visible=k[1]});keep.forEach(function(k){k[0].visible=k[1]})}
  var o=document.createElement('canvas');o.width=W;o.height=H;var x=o.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(c,0,0,W,H);
- if(st.info){var t='FANUC 0i-MD CNC Sim  |  Kütük '+SX+'×'+SY+'×'+SZ+' mm  |  '+new Date().toLocaleString('tr-TR'),fs=Math.max(12,Math.round(H/48));x.font=fs+'px sans-serif';x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,H-fs*1.9,W,fs*1.9);x.fillStyle='#fff';x.textBaseline='middle';x.fillText(t,fs*.7,H-fs*.95)}
+ if(st.info){var t='S.H.N LABS CNC Sim  |  Kütük '+SX+'×'+SY+'×'+SZ+' mm  |  '+new Date().toLocaleString('tr-TR'),fs=Math.max(12,Math.round(H/48));x.font=fs+'px sans-serif';x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,H-fs*1.9,W,fs*1.9);x.fillStyle='#fff';x.textBaseline='middle';x.fillText(t,fs*.7,H-fs*.95)}
  return o}
 function size(){var p=st.res.split('x');return[+p[0],+p[1]]}
 function preview(){var pv=$$('hd_pv');if(!pv)return;var s=size(),W=640,H=Math.round(640*s[1]/s[0]);var o=renderTo(W,H,1);pv.width=W;pv.height=H;pv.getContext('2d').drawImage(o,0,0)}
